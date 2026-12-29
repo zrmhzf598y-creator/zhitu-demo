@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>职途 ZHITU · 管理后台</title>
+<meta name="theme-color" content="#0b2a5b">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="logo">职途<small>ZHITU 管理后台</small></div>
+  <div class="slogan">本地管理：数据保存在浏览器，导出 JSON 覆盖 data/jobs.json 后发布</div>
+</div></header>
+<main class="wrap">
+  <div class="toolbar">
+    <button class="btn small" id="addBtn">＋ 添加岗位</button>
+    <button class="btn ghost small" id="expireBtn">下架已截止岗位</button>
+    <button class="btn ghost small" id="exportBtn">导出 jobs.json</button>
+    <label class="btn ghost small" style="display:inline-block">导入 JSON<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+    <button class="btn ghost small" id="resetBtn">恢复数据文件版本</button>
+    <a class="btn ghost small" href="index.html">返回前台</a>
+  </div>
+  <p class="note" id="statusLine"></p>
+  <div style="overflow-x:auto"><table class="admin"><thead><tr>
+    <th>岗位 / 企业</th><th>性质</th><th>城市</th><th>截止</th><th>核验状态</th><th>操作</th>
+  </tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="editor"></div>
+  <p class="note">数据红线：不得伪造企业或岗位；未在官方页面核对过的信息只能标“来源待核验”；标“官方已核验”必须填写官方来源链接与核验日期，系统会强制校验。后台为本地工具，没有账号密码，请勿把 admin.html 链接公开给无关人员；正式运营请配合服务器权限控制。</p>
+</main>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
